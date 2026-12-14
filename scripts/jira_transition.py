@@ -57,6 +57,7 @@ class Jira:
     def transition(self, key: str, status: str) -> str:
         """Transition the issue to `status`. Returns a short result message."""
         path = f"/rest/api/3/issue/{key}/transitions"
+        path_comment = f"/rest/api/3/issue/{key}/comment"
         transitions = self._request("GET", path).get("transitions", [])
         wanted = status.casefold()
         match = next(
@@ -71,6 +72,7 @@ class Jira:
             names = ", ".join(t["to"]["name"] for t in transitions) or "none"
             return f"{key}: no transition to '{status}' (available: {names})"
         self._request("POST", path, {"transition": {"id": match["id"]}})
+        #self._request("POST", path, {"comment": {"id": match["id"]}})
         return f"{key}: moved to '{match['to']['name']}'"
 
 
