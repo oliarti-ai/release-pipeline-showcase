@@ -72,7 +72,7 @@ class Jira:
             names = ", ".join(t["to"]["name"] for t in transitions) or "none"
             return f"{key}: no transition to '{status}' (available: {names})"
         self._request("POST", path, {"transition": {"id": match["id"]}})
-        #self._request("POST", path, {"comment": {"id": match["id"]}})
+        self._request("POST", path_comment, {"body": {"content": [{"content": [{"text": f"THE additional comment assisting to the transition to {status}","type": "text"}],"type": "paragraph"}],"type": "doc","version": 1}})
         return f"{key}: moved to '{match['to']['name']}'"
 
 
