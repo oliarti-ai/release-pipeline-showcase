@@ -1,0 +1,40 @@
+modules:
+  macro:
+    - key: confluence-macro
+      resource: main-ui-kit/entry
+      render: native
+      resolver:
+        function: resolver
+      title: Macro Release Status
+  confluence:globalSettings:
+    - key: confluence-global-settings
+      resource: main-ui-kit/entry-2
+      render: native
+      resolver:
+        function: resolver-2
+      title: Global settings
+  function:
+    - key: resolver
+      handler: confluence-macro.handler
+    - key: resolver-2
+      handler: confluence-global-settings.handler
+resources:
+  - key: main-ui-kit
+    path: src/frontend/main-ui-kit
+    entry:
+      entry: confluence-macro.jsx
+      entry-2: confluence-global-settings.jsx
+permissions:
+  scopes:
+    - read:jira-work
+app:
+  compatibility:
+    confluence:
+      required: true
+    jira:
+      required: false
+  runtime:
+    name: nodejs26.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/edd3b574-5e75-41dd-abc3-e9c418150a00
